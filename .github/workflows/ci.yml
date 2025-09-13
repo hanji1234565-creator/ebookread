@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+        working-directory: ./reader-app
+      - name: Lint
+        run: npx eslint .
+        working-directory: ./reader-app
+      - name: Test
+        run: npm test -- --ci
+        working-directory: ./reader-app
